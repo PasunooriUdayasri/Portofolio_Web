@@ -1,0 +1,189 @@
+:root {
+  --bg: #0b0b0d;
+  --card: rgba(255, 255, 255, 0.03);
+  --fg: #e6edf3;
+  --muted: rgba(230, 237, 243, 0.62);
+  --accent: #0a090c;
+  --accent-2:white;
+  --container-width: 1100px;
+  --radius: 12px;
+  --gap: 1rem;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth; /* enables smooth scrolling */
+}
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 0;
+}
+.hero-left h1 {
+  font-size: 2.1rem;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.05;
+}
+.lead {
+  color: var(--muted);
+  max-width: 52rem;
+  margin: 0.4rem 0 1rem 0;
+}
+
+/* Navigation Pills as links */
+.pills {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.pill-tab {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s ease;
+}
+.pill-tab:hover {
+  background:white;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  margin-right: 0.5rem;
+}
+.btn.primary {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Sections styling */
+.tab-section {
+  margin-top: 3rem;
+}
+
+/* Skill badges */
+.skill-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+.skill-badges .pill {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg);
+  padding: 0.4rem 0.75rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* Projects grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+.card-content {
+  padding: 1rem;
+}
+.card h3 {
+  margin: 0 0 0.35rem 0;
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Footer styling */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 2rem 0;
+  margin-top: 3rem;
+  text-align: center;
+  color: var(--muted);
+}
+.site-footer a {
+  margin: 0 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr 320px;
+  }
+}
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-right {
+    order: -1;
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .hero-left h1 {
+    font-size: 1.5rem;
+  }
+  .card img {
+    height: 140px;
+  }
+  .hero-right img {
+    border-radius: 8px;
+  }
+}
